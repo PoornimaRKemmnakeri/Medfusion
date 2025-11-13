@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Panel</title>
+<link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<div class="container">
+  <h2>Admin Panel</h2>
+  <h3>All Users</h3>
+  <ul id="users"></ul>
+  <h3>Medicines</h3>
+  <ul id="meds"></ul>
+</div>
+<script>
+async function load(){const u=await fetch('/api/users').then(r=>r.json());const ul=document.getElementById('users');ul.innerHTML='';u.forEach(x=>{const li=document.createElement('li');li.textContent=x.name+' ('+x.role+')';ul.appendChild(li)})
+const m=await fetch('/api/medicines').then(r=>r.json());const mu=document.getElementById('meds');mu.innerHTML='';m.forEach(x=>{const li=document.createElement('li');li.textContent=x.name+' - ₹'+x.price+' ('+x.stock+')';mu.appendChild(li)})}
+window.addEventListener('load',load);
+</script>
+</body>
+</html>

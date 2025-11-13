@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>MedSphere - Home</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #4a90e2, #50c9ce);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            animation: fadeIn 1s ease-in-out;
+        }
+        h1 {
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        p {
+            font-size: 16px;
+            color: #e0e0e0;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #fff;
+            color: #4a90e2;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #e0e0e0;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>🎉 Welcome to MedFusion!</h1>
+    <p>You have successfully logged in.</p>
+    <button onclick="location.href='/login'">Logout</button>
+</div>
+</body>
+</html>

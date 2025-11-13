@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⏰ Reminders | MedSphere</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f8fb;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 60px auto;
+      padding: 25px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      text-align: center;
+      color: #0077b6;
+      font-size: 1.9rem;
+      margin-bottom: 25px;
+    }
+
+    h3 {
+      color: #023e8a;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #e2e6ea;
+      padding-bottom: 5px;
+    }
+
+    .card {
+      background: #f9fcff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: inset 0 0 8px rgba(0, 119, 182, 0.08);
+    }
+
+    ul.list {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 20px;
+    }
+
+    .list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #e8f4fa;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      transition: background 0.2s ease-in-out;
+    }
+
+    .list li:hover {
+      background: #d7effa;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .input, select {
+      flex: 1 1 45%;
+      min-width: 130px;
+      padding: 10px 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: all 0.2s ease;
+    }
+
+    .input:focus, select:focus {
+      border-color: #0077b6;
+      box-shadow: 0 0 5px rgba(0, 119, 182, 0.2);
+      outline: none;
+    }
+
+    .small-btn {
+      flex: 1 1 100%;
+      padding: 12px;
+      background: #0077b6;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .small-btn:hover {
+      background: #005f8f;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        flex-direction: column;
+      }
+      .input, select, .small-btn {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>⏰ Reminders</h2>
+    <div class="card">
+      <ul id="reminderList" class="list">
+        <!-- Reminders will appear here dynamically -->
+      </ul>
+
+      <h3>Add Reminder</h3>
+      <form id="addReminderForm" class="form-row">
+        <input id="remMsg" class="input" placeholder="Message" required>
+        <input id="remTime" class="input" type="datetime-local" required>
+        <select id="remPatient" class="input">
+          <!-- Patients options populated dynamically -->
+        </select>
+        <button class="small-btn" type="submit">➕ Add Reminder</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

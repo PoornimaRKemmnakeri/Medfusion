@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📅 Appointments | MediFusion</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f4f8fb;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 30px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      text-align: center;
+      color: #0077b6;
+      font-size: 28px;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+
+    .card {
+      background: #f9fcff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: inset 0 0 8px rgba(0, 119, 182, 0.08);
+    }
+
+    ul.list {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 20px;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #e8f4fa;
+      border-radius: 12px;
+      padding: 14px 20px;
+      margin-bottom: 12px;
+      transition: all 0.2s ease-in-out;
+      border-left: 4px solid #0077b6;
+    }
+
+    li:hover {
+      background: #d7effa;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .appointment-info {
+      flex: 1;
+      font-size: 16px;
+    }
+
+    .appointment-info b {
+      color: #0077b6;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .edit-btn {
+      background: #2196f3;
+      color: #fff;
+    }
+
+    .edit-btn:hover {
+      background: #1769aa;
+    }
+
+    .delete-btn {
+      background: #e63946;
+      color: #fff;
+    }
+
+    .delete-btn:hover {
+      background: #c1121f;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+      justify-content: space-between;
+    }
+
+    .input, select {
+      flex: 1 1 30%;
+      padding: 10px 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: all 0.2s;
+    }
+
+    .input:focus, select:focus {
+      border-color: #0077b6;
+      outline: none;
+      box-shadow: 0 0 6px rgba(0, 119, 182, 0.2);
+    }
+
+    .small-btn {
+      flex: 1 1 100%;
+      padding: 12px 18px;
+      background: #0077b6;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 500;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .small-btn:hover {
+      background: #005f8f;
+    }
+
+    @media (max-width: 600px) {
+      .input, select {
+        flex: 1 1 100%;
+      }
+      .small-btn {
+        flex: 1 1 100%;
+      }
+      .actions {
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📅 Appointments</h2>
+
+    <div class="card">
+      <ul id="appointmentList" class="list">
+        <!-- Appointments will be displayed here -->
+      </ul>
+
+      <form id="addAppointmentForm" class="form-row">
+        <select id="apptPatient" class="input" required>
+          <option value="" disabled selected>Select Patient</option>
+        </select>
+        <select id="apptDoctor" class="input" required>
+          <option value="" disabled selected>Select Doctor</option>
+        </select>
+        <input id="apptDate" class="input" type="datetime-local" required>
+        <button class="small-btn" type="submit">📅 Book Appointment</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const apiUrl = "http://localhost:9999/api/appointments";
+    const appointmentList = document.getElementById("appointmentList");
+    const form = document.getElementById("addAppointmentForm");
+    const patientSelect = document.getElementById("apptPatient");
+    const doctorSelect = document.getElementById("apptDoctor");
+
+    // Load appointments
+    async function fetchAppointments() {
+      const res = await fetch(apiUrl);
+      const data = await res.json();
+      appointmentList.innerHTML = "";
+
+      data.forEach(a => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <div class="appointment-info">
+            <b>${a.patientName}</b> with <b>${a.doctorName}</b> on ${new Date(a.date).toLocaleString()}
+          </div>
+          <div class="actions">
+            <button class="btn edit-btn" onclick="editAppointment(${a.id}, '${a.patientId}', '${a.doctorId}', '${a.date}')">✏️ Edit</button>
+            <button class="btn delete-btn" onclick="deleteAppointment(${a.id})">🗑️ Delete</button>
+          </div>
+        `;
+        appointmentList.appendChild(li);
+      });
+    }
+
+    // Add appointment
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const patientId = patientSelect.value;
+      const doctorId = doctorSelect.value;
+      const date = document.getElementById("apptDate").value;
+
+      await fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ patientId, doctorId, date }),
+      });
+
+      form.reset();
+      fetchAppointments();
+    });
+
+    async function deleteAppointment(id) {
+      if (confirm("Are you sure you want to delete this appointment?")) {
+        await fetch(`${apiUrl}/${id}`, { method: "DELETE" });
+        fetchAppointments();
+      }
+    }
+
+    async function editAppointment(id, patientId, doctorId, date) {
+      const newPatientId = prompt("Patient ID:", patientId);
+      const newDoctorId = prompt("Doctor ID:", doctorId);
+      const newDate = prompt("Appointment Date (YYYY-MM-DDTHH:MM):", date);
+
+      if (newPatientId !== null) {
+        await fetch(`${apiUrl}/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ patientId: newPatientId, doctorId: newDoctorId, date: newDate }),
+        });
+        fetchAppointments();
+      }
+    }
+
+    fetchAppointments();
+  </script>
+</body>
+</html>

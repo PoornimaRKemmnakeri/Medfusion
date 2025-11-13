@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedSphere | Smart Healthcare</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* Body and global styles */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f8fb;
+            color: #333;
+        }
+
+        /* Navbar */
+        nav {
+            background-color: #023e8a;
+            padding: 15px 0;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd166;
+        }
+
+        /* Hero section */
+        .hero {
+            position: relative;
+            text-align: center;
+            color: #fff;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 20px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                        url('https://images.unsplash.com/photo-1588776814546-053f9ee5c452?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080')
+                        no-repeat center center/cover;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-register {
+            background-color: #ffd166;
+            color: #023e8a;
+        }
+
+        .btn-register:hover {
+            background-color: #ffbf00;
+        }
+
+        .btn-login {
+            background-color: #023e8a;
+            color: #fff;
+        }
+
+        .btn-login:hover {
+            background-color: #0353a4;
+        }
+
+        /* Features section */
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            padding: 60px 20px;
+            background-color: #f8f9fa;
+            text-align: center;
+        }
+
+        .feature-card {
+            background: #fff;
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            flex: 1 1 220px;
+            max-width: 250px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+        .feature-card h3 {
+            color: #1a73e8;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .feature-card p {
+            font-size: 1rem;
+            color: #495057;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+            .btn-group {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <a href="/">Home</a>
+        <a href="/register">Register</a>
+        <a href="/login">Login</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to MedSphere</h1>
+        <p>Your smart healthcare  system for doctors, patients, appointments, and reminders.</p>
+        <div class="btn-group">
+            <a href="/register.html" class="btn btn-register">Register Now</a>
+            <a href="/login.html" class="btn btn-login">Login</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="feature-card">
+            <h3>🧑‍⚕️ Doctors</h3>
+            <p>Manage and schedule all doctors in your healthcare system efficiently.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🧑‍🤝‍🧑 Patients</h3>
+            <p>Keep patient records organized and easily accessible.</p>
+        </div>
+        <div class="feature-card">
+            <h3>📅 Appointments</h3>
+            <p>Book and manage appointments quickly with a user-friendly interface.</p>
+        </div>
+        <div class="feature-card">
+            <h3>⏰ Reminders</h3>
+            <p>Set automatic reminders for patients and doctors to stay on schedule.</p>
+        </div>
+    </section>
+
+</body>
+</html>

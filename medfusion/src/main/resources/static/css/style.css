@@ -1,0 +1,124 @@
+/* style.css - soft/light color palette */
+:root{
+  --accent: #4da6ff;       /* light blue for buttons and accents */
+  --accent-hover: #3399ff; /* slightly darker hover shade */
+  --muted: #6b7c93;        /* muted text color */
+  --card-bg: #ffffff;       /* card background */
+  --page-bg: linear-gradient(120deg,#e6f3ff,#ffffff); /* page background gradient */
+}
+
+html,body{
+  height:100%;
+  margin:0;
+  font-family:Inter,Segoe UI,system-ui,Arial;
+  background: var(--page-bg);
+}
+
+.center-card{
+  max-width:1100px;
+  margin:40px auto;
+  padding:28px;
+  border-radius:16px;
+  background:var(--card-bg);
+  box-shadow:0 14px 40px rgba(10,10,10,0.08);
+}
+
+h1{
+  margin:0 0 16px;
+  color: var(--accent);  /* light blue header */
+  font-size:28px;
+  text-align:center;
+}
+
+.big-menu{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  justify-content:center;
+  margin-bottom:18px;
+}
+
+.big-btn{
+  background: var(--accent);
+  color:#fff;
+  padding:12px 18px;
+  border-radius:10px;
+  border:none;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.big-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px rgba(77,166,255,0.3);
+  background: var(--accent-hover);
+}
+
+.content-frame{
+  margin-top:18px;
+  padding:18px;
+  border-radius:12px;
+  background:linear-gradient(180deg,#ffffff,#e6f3ff);
+  min-height:360px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.06);
+}
+
+.hint{
+  color:var(--muted);
+  text-align:center;
+}
+
+/* Module page styles */
+.container{
+  max-width:1000px;
+  margin:0 auto;
+}
+
+.card{
+  background:#ffffff;
+  border-radius:10px;
+  padding:14px;
+  margin:12px 0;
+  box-shadow:0 6px 16px rgba(0,0,0,0.04);
+}
+
+ul.list{
+  list-style:none;
+  padding:0;
+  margin:8px 0;
+}
+
+li.item{
+  padding:8px 10px;
+  border-bottom:1px solid #e0e0e0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.small-btn{
+  background: #80c1ff;  /* lighter medium blue */
+  border:none;
+  color:#fff;
+  padding:6px 10px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.small-btn:hover{
+  background: #4da6ff;  /* hover slightly darker */
+}
+
+.form-row{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:8px;
+}
+
+.input{
+  padding:8px;
+  border-radius:8px;
+  border:1px solid #ccc; /* neutral border color */
+  min-width:160px;
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MedFusion Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="center-card">
+    <h1>🩺 MedFusion Dashboard</h1>
+    <nav class="big-menu" aria-label="Main modules">
+      <button data-page="users.html" class="big-btn">👥 Users</button>
+      <button data-page="doctors.html" class="big-btn">👨‍⚕️ Doctors</button>
+      <button data-page="patient.html" class="big-btn">🧑‍⚕️ Patients</button>
+      <button data-page="medicines.html" class="big-btn">💊 Medicines</button>
+      <button data-page="appointments.html" class="big-btn">📅 Appointments</button>
+      <button data-page="reminders.html" class="big-btn">⏰ Reminders</button>
+    </nav>
+
+    <div id="content-frame" class="content-frame">
+      <!-- remote pages will load here -->
+      <p class="hint">Click any module above. The page will load inside this frame.</p>
+    </div>
+  </div>
+ 
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
